@@ -3,7 +3,9 @@
 # stubsdev/cli-releases, checks it against the release's SHA256SUMS, and puts it on the PATH.
 set -euo pipefail
 
-releases="https://github.com/stubsdev/cli-releases/releases"
+# STUBS_RELEASES_URL replaces where releases are downloaded from: stubs's release rehearsal uses a local copy of a
+# release before it's published. Without it, a version must be given (latest is found on GitHub).
+releases="${STUBS_RELEASES_URL:-https://github.com/stubsdev/cli-releases/releases}"
 version="${VERSION#v}"
 
 if [[ "$version" == latest ]]; then
